@@ -1,0 +1,57 @@
+[package]
+name = "sse-resume"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Server-Sent Events that survive reconnections: replay missed events from memory or Valkey, across servers"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/sse-resume"
+documentation = "https://docs.rs/sse-resume"
+readme = "README.md"
+keywords = ["sse", "eventsource", "streaming", "valkey", "axum"]
+categories = ["web-programming::http-server", "asynchronous"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+## Keep the events in Valkey or Redis, shared between servers.
+valkey = ["dep:redis"]
+## Extract `Last-Event-ID` and respond in axum 0.8 handlers.
+axum-08 = ["dep:axum-core", "dep:http"]
+
+[dependencies]
+axum-core = { version = "0.5", optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+http = { version = "1", optional = true }
+redis = { version = "1", default-features = false, features = ["connection-manager", "streams", "tokio-comp"], optional = true }
+tokio = { version = "1", features = ["sync", "time"] }
+
+[dev-dependencies]
+axum = "0.8"
+proptest = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "test-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "chat"
+required-features = ["axum-08"]
+
+[[test]]
+name = "axum"
+required-features = ["axum-08"]
+
+[[test]]
+name = "server"
+required-features = ["axum-08", "valkey"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

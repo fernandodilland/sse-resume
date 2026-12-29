@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: sse-resume
+abstract: "Server-Sent Events that survive reconnections: replay missed events from memory or Valkey, across servers"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/sse-resume
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"
